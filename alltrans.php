@@ -65,7 +65,7 @@ while ($rs = $result->fetch_assoc() ) {
 			$str.='</td></tr>'."\n";
 		}
 	}
-		$str.='</table></body></html>';
+		$str.='</table><script src="includes/ayah-audio.js"></script></body></html>';
 		//echo $str;
 		file_put_contents('alltrans/'.$filename, $str);
 

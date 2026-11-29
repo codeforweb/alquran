@@ -39,4 +39,45 @@ td {border-bottom:1pt solid #aabbdd;padding-top:20px;}
     content: "—";
 }
 
+.ayah-play {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 1.5em;
+	height: 1.5em;
+	margin-left: 0.4em;
+	padding: 0;
+	border: 0;
+	border-radius: 50%;
+	background: #009999;
+	color: #fff;
+	vertical-align: middle;
+	cursor: pointer;
+}
+.ayah-play:hover { background: #007777; }
+.ayah-play.is-playing { background: #cc6600; }
+.ayah-play svg { width: 0.85em; height: 0.85em; display: block; fill: currentColor; }
+
+.play-all-bar { text-align: center; margin: 10px 0 6px; }
+.play-all {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.35em;
+	padding: 0.28em 0.85em 0.28em 0.55em;
+	border: 0;
+	border-radius: 999px;
+	background: #009999;
+	color: #fff;
+	font: 600 15px/1 Trebuchet MS, Tahoma, Verdana, Arial, sans-serif;
+	text-shadow: none;
+	white-space: nowrap;
+	cursor: pointer;
+}
+.play-all svg { width: 1em; height: 1em; display: block; fill: currentColor; }
+.play-all:hover { background: #007777; }
+.play-all.is-playing { background: #cc6600; }
+.play-all.is-playing:hover { background: #b35900; }
+tr.ayah-current td { background: #fff3cc; }
+tr.border_bottom { scroll-margin-top: 12px; }
+
 </style>
