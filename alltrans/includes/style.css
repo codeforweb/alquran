@@ -58,7 +58,36 @@ td {border-bottom:1pt solid #aabbdd;padding-top:20px;}
 .ayah-play.is-playing { background: #cc6600; }
 .ayah-play svg { width: 0.85em; height: 0.85em; display: block; fill: currentColor; }
 
-.play-all-bar { text-align: center; margin: 10px 0 6px; }
+.play-all-bar {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 0.65em;
+	margin: 10px 0 6px;
+}
+.reciter-picker {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.4em;
+	color: #006666;
+	font: 600 15px/1 Trebuchet MS, Tahoma, Verdana, Arial, sans-serif;
+}
+.reciter-picker select {
+	margin: 0;
+	padding: 0.28em 0.55em;
+	border: 2px solid #009999;
+	border-radius: 999px;
+	background: #fff;
+	color: #063;
+	font: 600 15px/1.2 Trebuchet MS, Tahoma, Verdana, Arial, sans-serif;
+	cursor: pointer;
+}
+.reciter-picker select:hover { border-color: #007777; }
+.reciter-picker select:focus {
+	outline: 2px solid #004c4c;
+	outline-offset: 2px;
+}
 .play-all {
 	display: inline-flex;
 	align-items: center;

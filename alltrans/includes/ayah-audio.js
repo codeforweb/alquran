@@ -9,7 +9,18 @@
   var resumeIntro = false;
   var allBtn = null;
   var requestId = 0;
-  var bismillahSrc = "../audio/mahir/001001.mp3";
+  var reciters = [
+    { id: "mahir", label: "Mahir Al-Muaiqly" },
+    { id: "alafasy", label: "Mishary Alafasy" },
+    { id: "HusaryTeaching", label: "Husary (Teaching)" }
+  ];
+  var reciterId = "mahir";
+  try {
+    var savedReciter = localStorage.getItem("quran-reciter");
+    for (var r = 0; r < reciters.length; r++) {
+      if (reciters[r].id === savedReciter) reciterId = savedReciter;
+    }
+  } catch (e) {}
   var playIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
   var pauseIcon = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
 
@@ -17,6 +28,48 @@
     n = String(n);
     while (n.length < 3) n = "0" + n;
     return n;
+  }
+
+  function verseSrc(chapter, verse) {
+    return "../audio/" + reciterId + "/" + pad3(chapter) + pad3(verse) + ".mp3";
+  }
+
+  function rememberReciter() {
+    try { localStorage.setItem("quran-reciter", reciterId); } catch (e) {}
+  }
+
+  function clearLoadedAudio() {
+    player.pause();
+    player.removeAttribute("src");
+    try { player.load(); } catch (e) {}
+  }
+
+  function switchReciter(id) {
+    if (!id || id === reciterId) return;
+    var known = false;
+    for (var i = 0; i < reciters.length; i++) {
+      if (reciters[i].id === id) known = true;
+    }
+    if (!known) return;
+    reciterId = id;
+    rememberReciter();
+    for (var q = 0; q < queue.length; q++) {
+      var parts = (queue[q].dataset.label || "").split(":");
+      queue[q].dataset.src = verseSrc(parts[0], parts[1]);
+    }
+    if (playAllActive && introPlaying) {
+      playIntro();
+      return;
+    }
+    if (playAllActive && playAllIndex >= 0) {
+      playVerse(playAllIndex);
+      return;
+    }
+    if (currentBtn && !player.paused) {
+      playVerse(queue.indexOf(currentBtn));
+      return;
+    }
+    clearLoadedAudio();
   }
 
   function verseRow(btn) {
@@ -105,7 +158,7 @@
     currentBtn = null;
     showBismillah();
     var request = ++requestId;
-    player.src = bismillahSrc;
+    player.src = verseSrc(1, 1);
     function onError() {
       player.removeEventListener("error", onError);
       if (request !== requestId) return;
@@ -194,7 +247,7 @@
     var btn = document.createElement("button");
     btn.type = "button";
     btn.className = "ayah-play";
-    btn.dataset.src = "../audio/mahir/" + pad3(match[1]) + pad3(match[2]) + ".mp3";
+    btn.dataset.src = verseSrc(match[1], match[2]);
     btn.dataset.label = text;
     btn.innerHTML = playIcon;
     btn.setAttribute("aria-label", "Play " + text);
@@ -275,9 +328,27 @@
       if (start === 0 && needsBismillah()) playIntro();
       else playVerse(start);
     });
+    var picker = document.createElement("label");
+    picker.className = "reciter-picker";
+    var pickerText = document.createElement("span");
+    pickerText.textContent = "Reciter";
+    var select = document.createElement("select");
+    for (var ri = 0; ri < reciters.length; ri++) {
+      var option = document.createElement("option");
+      option.value = reciters[ri].id;
+      option.textContent = reciters[ri].label;
+      if (reciters[ri].id === reciterId) option.selected = true;
+      select.appendChild(option);
+    }
+    select.addEventListener("change", function () {
+      switchReciter(select.value);
+    });
+    picker.appendChild(pickerText);
+    picker.appendChild(select);
     var bar = document.createElement("div");
     bar.className = "play-all-bar";
     bar.appendChild(allBtn);
+    bar.appendChild(picker);
     heading.insertAdjacentElement("afterend", bar);
   }
 })();
